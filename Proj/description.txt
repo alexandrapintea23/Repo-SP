@@ -1,0 +1,105 @@
+Proiect individual – EventCraft: Event Planning Manager - Pintea Alexandra
+
+1. Descrierea generala a proiectului
+
+EventCraft este o aplicatie web destinata planificarii, organizarii si gestionarii diferitelor tipuri de evenimente, precum festivaluri, conferinte, nunti, aniversari sau petreceri etc.
+Scopul aplicatiei este de a facilita organizarea unui eveniment prin structurarea informatiilor intr-o maniera ierarhica, gestionarea activitatilor, monitorizarea cheltuielilor si urmarirea progresului sarcinilor necesare pentru desfasurarea acestuia.
+
+2. Structura arborescenta a datelor
+
+Aplicatia va utiliza urmatoarea structura ierarhica:
+
+**Event → Category → Activity → [Note, Expense, Duration, Task]**
+
+- Eveniment (Event) – reprezinta elementul principal al structurii si contine informatii generale despre eveniment
+- Categorie (Category) – grupeaza activitatile in functie de domeniul acestora, precum logistica, divertisment, decoratiuni, promovare etc
+- Activitate (Activity) – reprezinta o activitate specifica din cadrul unei categorii
+- Notita (Note) – contine informatii suplimentare, observatii sau instructiuni
+- Cheltuiala (Expense) – reprezinta costul asociat unei activitati
+- Durata (Duration) – reprezinta timpul estimat pentru realizarea unei activitati, exprimat in minute
+- Sarcina (Task) – reprezinta o actiune care trebuie realizata si care poate fi marcata ca finalizata sau nefinalizata
+
+De exemplu, pentru organizarea unui festival, evenimentul poate contine categoria Logistica, in cadrul careia exista activitatea Amenajarea scenei, care include cheltuieli pentru echipamente, durata estimata a montajului, sarcini si notite organizatorice.
+
+3. Functionalitatile aplicatiei
+
+Aplicatia va permite urmatoarele operatii:
+
+Adaugare (Add)
+
+- Crearea unor evenimente noi
+- Adaugarea categoriilor in cadrul unui eveniment
+- Adaugarea activitatilor in cadrul categoriilor
+- Adaugarea notitelor, cheltuielilor, duratelor si sarcinilor
+
+Vizualizare (View)
+
+- Afisarea tuturor evenimentelor existente
+- Vizualizarea detaliilor unui eveniment
+- Afisarea structurii arborescente a fiecarui eveniment
+- Vizualizarea categoriilor, activitatilor si elementelor asociate acestora
+
+Generarea unui rezumat (Summary)
+
+- Calcularea costului total al evenimentului
+- Calcularea costurilor pentru fiecare categorie
+- Calcularea duratei totale estimate a activitatilor
+- Determinarea numarului total de categorii si activitati
+- Determinarea numarului de sarcini finalizate si nefinalizate
+- Calcularea procentului de finalizare a sarcinilor
+
+Functionalitati suplimentare
+
+- Modificarea informatiilor existente
+- Stergerea elementelor din structura arborescenta
+- Marcarea sarcinilor ca finalizate
+
+4. Tehnologii utilizate
+
+Pentru implementarea proiectului vor fi utilizate urmatoarele tehnologii:
+
+- Java – limbajul de programare utilizat pentru implementarea logicii aplicatiei
+- Spring Boot – dezvoltarea aplicatiei backend si a unui RESTful API
+- Spring Data JPA si Hibernate – gestionarea persistentei datelor
+- H2 Database – stocarea informatiilor intr-o baza de date relationala
+- HTML, CSS si JavaScript – realizarea unei interfete web simple, moderne si intuitive
+- JSON – formatul utilizat pentru schimbul de date intre client si server
+- Gradle – gestionarea dependentelor si construirea proiectului
+- Git si GitHub – gestionarea versiunilor codului sursa
+
+5. Design Patterns utilizate
+
+Proiectul va valorifica notiunile studiate in cadrul laboratoarelor de Design Patterns, prin utilizarea urmatoarelor sabloane de proiectare:
+
+- Composite Pattern – reprezentarea si gestionarea structurii arborescente a evenimentelor
+- Visitor Pattern – parcurgerea structurii si calcularea statisticilor, costurilor si duratelor
+- Command Pattern – incapsularea operatiilor de adaugare, modificare si stergere
+- Adapter Pattern – realizarea unui nivel de abstractizare pentru accesarea bazei de date
+- Dependency Injection – gestionarea dependentelor dintre componentele aplicatiei prin intermediul Spring Boot
+
+Optional, aplicatia poate fi extinsa prin utilizarea Observer Pattern si Server-Sent Events pentru actualizarea in timp real a informatiilor afisate in interfata web.
+
+6. Interfata web
+
+Aplicatia va dispune de o interfata web simpla si intuitiva, care va permite utilizatorului sa creeze evenimente, sa gestioneze elementele componente si sa vizualizeze structura ierarhica a acestora.
+Interfata va include si un dashboard pentru afisarea principalelor statistici, precum costul total, durata estimata, numarul de activitati si progresul sarcinilor.
+Comunicarea dintre interfata web si server se va realiza prin intermediul RESTful API.
+
+7. Gestionarea proiectului prin Git
+
+Dezvoltarea proiectului va fi realizata incremental, utilizand Git si GitHub, prin crearea unor ramuri separate pentru fiecare functionalitate principala:
+
+- proj-setup – initializarea si configurarea proiectului
+- proj-composite – implementarea structurii arborescente
+- proj-persistence – implementarea bazei de date
+- proj-rest-api – dezvoltarea endpoint-urilor REST
+- proj-summary – implementarea statisticilor si a rezumatelor
+- proj-web-interface – dezvoltarea interfetei web
+- proj-observer – implementarea notificarilor in timp real, daca va fi necesara
+
+Fiecare functionalitate va fi implementata, testata si salvata prin commit-uri relevante, urmand ca ramurile finalizate sa fie integrate in ramura principala master.
+
+8. Obiectivul final
+
+Obiectivul proiectului EventCraft este realizarea unei aplicatii web functionale pentru organizarea eficienta a evenimentelor, utilizand o arhitectura modulara, o structura arborescenta a datelor, un RESTful API si o baza de date relationala.
+Proiectul urmareste aplicarea practica a conceptelor si sabloanelor de proiectare studiate in cadrul laboratoarelor, demonstrand avantajele acestora in dezvoltarea unei aplicatii software usor de intretinut si de extins.
