@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7fb">
+    <title>EventCraft · Event Planning Manager</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="script.js"></script>
+</head>
+<body>
+<header class="topbar">
+    <div class="brand-mark" aria-hidden="true">E</div>
+    <span class="brand-name">EventCraft</span>
+    <span class="brand-detail">Event Planning Manager</span>
+</header>
+
+<div class="layout">
+    <aside class="sidebar" aria-labelledby="events-label">
+        <div class="sidebar-heading">
+            <h2 id="events-label">Your events</h2>
+            <span id="event-count" class="count"></span>
+        </div>
+        <button id="new-event" class="button primary wide" type="button">+ New event</button>
+        <nav id="event-list" class="event-list" aria-label="Events"></nav>
+    </aside>
+
+    <main class="workspace">
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+
+        <section id="empty-view" class="panel empty-view">
+            <h1 id="empty-title">Loading events…</h1>
+            <p id="empty-description"></p>
+        </section>
+
+        <div id="event-view" hidden>
+            <div class="event-header">
+                <div>
+                    <h1 id="event-title"></h1>
+                    <p id="event-description"></p>
+                </div>
+                <div class="actions">
+                    <button id="edit-event" class="button subtle" type="button">Edit event</button>
+                    <button id="delete-event" class="button danger" type="button">Delete event</button>
+                </div>
+            </div>
+
+            <section aria-labelledby="overview-title">
+                <h2 id="overview-title" class="section-title">Overview</h2>
+                <div class="metrics">
+                    <div class="panel metric">
+                        <span class="metric-label">Total cost</span>
+                        <strong id="total-cost"></strong>
+                        <span class="metric-detail">Planned expenses</span>
+                    </div>
+                    <div class="panel metric">
+                        <span class="metric-label">Estimated duration</span>
+                        <strong id="total-duration"></strong>
+                        <span class="metric-detail">Minutes across activities</span>
+                    </div>
+                    <div class="panel metric">
+                        <span class="metric-label">Activities</span>
+                        <strong id="total-activities"></strong>
+                        <span id="total-categories" class="metric-detail"></span>
+                    </div>
+                    <div class="panel metric">
+                        <span class="metric-label">Task progress</span>
+                        <strong id="task-progress"></strong>
+                        <progress id="progress-bar" aria-label="Task completion" max="100" value="0"></progress>
+                        <span id="task-count" class="metric-detail"></span>
+                    </div>
+                </div>
+            </section>
+
+            <div class="planning-grid">
+                <section class="panel tree-panel" aria-labelledby="plan-title">
+                    <div class="panel-heading">
+                        <h2 id="plan-title">Event plan</h2>
+                        <button id="add-category" class="button primary" type="button">+ Category</button>
+                    </div>
+                    <div id="tree" class="tree"></div>
+                </section>
+
+                <section class="panel budget-panel" aria-labelledby="budget-title">
+                    <div class="panel-heading"><h2 id="budget-title">Costs by category</h2></div>
+                    <ul id="category-costs" class="category-costs"></ul>
+                </section>
+            </div>
+        </div>
+    </main>
+</div>
+
+<dialog id="editor" aria-labelledby="editor-title">
+    <form id="element-form">
+        <h2 id="editor-title"></h2>
+        <label id="type-field" hidden>
+            Element type
+            <select id="element-type">
+                <option value="NOTE">Note</option>
+                <option value="EXPENSE">Expense</option>
+                <option value="DURATION">Duration</option>
+                <option value="TASK">Task</option>
+            </select>
+        </label>
+        <label>
+            Name
+            <input id="element-name" maxlength="120" required autofocus>
+        </label>
+        <label id="description-field" hidden>
+            Description
+            <textarea id="element-description" maxlength="2000" rows="3"></textarea>
+        </label>
+        <label id="note-field" hidden>
+            Note text
+            <textarea id="element-text" maxlength="2000" rows="3"></textarea>
+        </label>
+        <label id="expense-field" hidden>
+            Amount (RON)
+            <input id="element-amount" type="number" min="0" max="999999999999.99" step="0.01">
+        </label>
+        <label id="duration-field" hidden>
+            Duration (minutes)
+            <input id="element-minutes" type="number" min="0" max="2147483647" step="1">
+        </label>
+        <label id="task-field" class="checkbox-field" hidden>
+            <input id="element-completed" type="checkbox">
+            Completed
+        </label>
+        <p id="editor-error" class="form-error" role="alert"></p>
+        <div class="actions form-actions">
+            <button id="cancel-editor" class="button subtle" type="button">Cancel</button>
+            <button id="save-element" class="button primary" type="submit">Save</button>
+        </div>
+    </form>
+</dialog>
+</body>
+</html>
