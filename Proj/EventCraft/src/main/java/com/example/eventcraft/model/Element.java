@@ -1,5 +1,6 @@
 package com.example.eventcraft.model;
 
+import com.example.eventcraft.visitor.Visitor;
 import jakarta.persistence.Column;
 import jakarta.persistence.DiscriminatorColumn;
 import jakarta.persistence.Entity;
@@ -39,6 +40,8 @@ public abstract class Element {
     }
 
     public abstract NodeType type();
+
+    public abstract void accept(Visitor visitor);
 
     public Long getId() {
         return id;

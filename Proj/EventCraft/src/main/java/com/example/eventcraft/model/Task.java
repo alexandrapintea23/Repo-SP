@@ -1,5 +1,6 @@
 package com.example.eventcraft.model;
 
+import com.example.eventcraft.visitor.Visitor;
 import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
 
@@ -14,6 +15,11 @@ public class Task extends Element {
     public Task(String name, boolean completed) {
         super(name, "");
         setCompleted(completed);
+    }
+
+    @Override
+    public void accept(Visitor visitor) {
+        visitor.visit(this);
     }
 
     @Override

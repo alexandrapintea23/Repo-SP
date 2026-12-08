@@ -1,5 +1,6 @@
 package com.example.eventcraft.model;
 
+import com.example.eventcraft.visitor.Visitor;
 import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
 
@@ -14,6 +15,11 @@ public class Duration extends Element {
     public Duration(String name, Integer minutes) {
         super(name, "");
         setMinutes(minutes);
+    }
+
+    @Override
+    public void accept(Visitor visitor) {
+        visitor.visit(this);
     }
 
     @Override
