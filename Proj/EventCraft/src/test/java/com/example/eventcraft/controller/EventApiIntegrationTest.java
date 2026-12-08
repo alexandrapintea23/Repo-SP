@@ -192,6 +192,73 @@ class EventApiIntegrationTest {
     }
 
     @Test
+    void rejectsWrongJsonTypesWithoutSavingChanges() throws Exception {
+        rejectJson(post(EVENTS), """
+                {"name":123}
+                """);
+        rejectJson(post(EVENTS), """
+                {"name":"Event","description":false}
+                """);
+
+        long event = addEvent("Strict JSON event");
+        long category = add(event, event, "CATEGORY", """
+                {"name":"Production"}
+                """);
+        long activity = add(event, category, "ACTIVITY", """
+                {"name":"Stage"}
+                """);
+        long task = add(event, activity, "TASK", """
+                {"name":"Test lights","completed":false}
+                """);
+
+        var children = post(EVENTS + "/{event}/elements", event);
+        rejectJson(children, """
+                {"parentId":"%d","type":"CATEGORY","data":{"name":"Quoted parent ID"}}
+                """.formatted(event));
+        rejectJson(children, """
+                {"parentId":%d,"type":1,"data":{"name":"Numeric category"}}
+                """.formatted(event));
+        rejectJson(children, """
+                {"parentId":%d,"type":"1","data":{"name":"Quoted numeric category"}}
+                """.formatted(event));
+        rejectJson(children, child(activity, "NOTE", """
+                {"name":"Note","text":1.5}
+                """));
+        rejectJson(children, child(activity, "DURATION", """
+                {"name":"Duration","minutes":"12"}
+                """));
+        rejectJson(children, child(activity, "EXPENSE", """
+                {"name":"Cost","amount":"12.50"}
+                """));
+        rejectJson(children, child(activity, "TASK", """
+                {"name":"Task","completed":"true"}
+                """));
+        rejectJson(put(EVENTS + "/{event}", event), """
+                {"name":true}
+                """);
+        rejectJson(patch(EVENTS + "/{event}/tasks/{task}", event, task), """
+                {"completed":1}
+                """);
+        rejectJson(patch(EVENTS + "/{event}/tasks/{task}", event, task), """
+                {"completed":"true"}
+                """);
+
+        mvc.perform(get(EVENTS + "/{event}", event))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.name").value("Strict JSON event"))
+                .andExpect(jsonPath("$.children.length()").value(1))
+                .andExpect(jsonPath("$.children[0].children[0].children.length()").value(1));
+        mvc.perform(get(EVENTS + "/{event}/elements/{element}", event, task))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.completed").value(false));
+    }
+
+    private void rejectJson(MockHttpServletRequestBuilder request, String payload) throws Exception {
+        send(request, payload).andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.message").value(containsString("Invalid JSON")));
+    }
+
+    @Test
     void servesStaticInterface() throws Exception {
         mvc.perform(get("/index.html")).andExpect(status().isOk())
                 .andExpect(content().string(containsString("EventCraft")));
