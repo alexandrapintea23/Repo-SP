@@ -1,9 +1,16 @@
 package com.example.eventcraft.model;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.DiscriminatorValue;
+import jakarta.persistence.Entity;
+
 import java.math.BigDecimal;
 
+@Entity
+@DiscriminatorValue("EXPENSE")
 public class Expense extends Element {
     private static final BigDecimal MAX_AMOUNT = new BigDecimal("999999999999.99");
+    @Column(precision = 14, scale = 2)
     private BigDecimal amount;
 
     protected Expense() {

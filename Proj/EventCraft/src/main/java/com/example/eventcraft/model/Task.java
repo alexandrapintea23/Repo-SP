@@ -1,5 +1,10 @@
 package com.example.eventcraft.model;
 
+import jakarta.persistence.DiscriminatorValue;
+import jakarta.persistence.Entity;
+
+@Entity
+@DiscriminatorValue("TASK")
 public class Task extends Element {
     private boolean completed;
 

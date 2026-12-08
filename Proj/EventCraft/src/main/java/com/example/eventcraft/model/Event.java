@@ -1,5 +1,10 @@
 package com.example.eventcraft.model;
 
+import jakarta.persistence.DiscriminatorValue;
+import jakarta.persistence.Entity;
+
+@Entity(name = "CraftEvent")
+@DiscriminatorValue("EVENT")
 public class Event extends CompositeElement {
     protected Event() {
     }
