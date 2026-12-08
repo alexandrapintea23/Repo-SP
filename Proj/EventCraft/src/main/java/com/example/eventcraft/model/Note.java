@@ -1,6 +1,13 @@
 package com.example.eventcraft.model;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.DiscriminatorValue;
+import jakarta.persistence.Entity;
+
+@Entity
+@DiscriminatorValue("NOTE")
 public class Note extends Element {
+    @Column(name = "note_text", length = 2000)
     private String text;
 
     protected Note() {
