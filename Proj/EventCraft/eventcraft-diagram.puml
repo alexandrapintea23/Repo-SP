@@ -1,0 +1,101 @@
+@startuml
+title EventCraft — class diagram
+skinparam classAttributeIconSize 0
+hide empty members
+
+package model {
+    abstract class Element {
+        - id: Long
+        - parent: CompositeElement
+        - name: String
+        - description: String
+        + add(child: Element)
+        + remove(child: Element)
+        + children(): List<Element>
+        {abstract} + accept(visitor: Visitor)
+    }
+    abstract class CompositeElement {
+        - children: List<Element>
+        {abstract} # allows(type: NodeType): boolean
+    }
+    class Event
+    class Category
+    class Activity
+    class Note {
+        - text: String
+    }
+    class Expense {
+        - amount: BigDecimal
+    }
+    class Duration {
+        - minutes: int
+    }
+    class Task {
+        - completed: boolean
+    }
+
+    Element <|-- CompositeElement
+    CompositeElement <|-- Event
+    CompositeElement <|-- Category
+    CompositeElement <|-- Activity
+    Element <|-- Note
+    Element <|-- Expense
+    Element <|-- Duration
+    Element <|-- Task
+    CompositeElement "0..1" *-- "0..*" Element : children
+}
+
+package visitor {
+    interface Visitor {
+        + visit(event: Event)
+        + visit(category: Category)
+        + visit(activity: Activity)
+        + visit(note: Note)
+        + visit(expense: Expense)
+        + visit(duration: Duration)
+        + visit(task: Task)
+    }
+    class SummaryVisitor {
+        + result(): EventSummary
+    }
+    Visitor <|.. SummaryVisitor
+}
+Element ..> Visitor : accept
+
+package command {
+    interface "Command<T>" as Command {
+        + execute(): T
+    }
+    class AddCommand
+    class UpdateCommand
+    class DeleteCommand
+    class UpdateTaskStatusCommand
+    class CommandExecutor
+    Command <|.. AddCommand
+    Command <|.. UpdateCommand
+    Command <|.. DeleteCommand
+    Command <|.. UpdateTaskStatusCommand
+    CommandExecutor ..> Command : execute
+}
+
+package persistence {
+    interface EventStore
+    class EventRepositoryAdapter
+    EventStore <|.. EventRepositoryAdapter
+}
+
+interface ElementRepository <<Spring Data JPA>>
+class EventController <<RestController>>
+class EventService <<Service>>
+
+EventRepositoryAdapter --> ElementRepository
+ElementRepository ..> Element
+EventController --> EventService : reads
+EventController --> CommandExecutor
+EventService --> EventStore
+EventService ..> SummaryVisitor
+AddCommand --> EventService
+UpdateCommand --> EventService
+DeleteCommand --> EventService
+UpdateTaskStatusCommand --> EventService
+@enduml
