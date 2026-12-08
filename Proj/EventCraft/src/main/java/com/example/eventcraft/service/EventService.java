@@ -3,6 +3,7 @@ package com.example.eventcraft.service;
 import com.example.eventcraft.dto.ElementInput;
 import com.example.eventcraft.dto.ElementView;
 import com.example.eventcraft.dto.EventListItem;
+import com.example.eventcraft.dto.EventSummary;
 import com.example.eventcraft.exception.MissingElementException;
 import com.example.eventcraft.model.Activity;
 import com.example.eventcraft.model.Category;
@@ -14,6 +15,7 @@ import com.example.eventcraft.model.NodeType;
 import com.example.eventcraft.model.Note;
 import com.example.eventcraft.model.Task;
 import com.example.eventcraft.persistence.EventStore;
+import com.example.eventcraft.visitor.SummaryVisitor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
@@ -35,6 +37,12 @@ public class EventService {
 
     public ElementView getEvent(long eventId) {
         return ElementView.from(readEvent(eventId));
+    }
+
+    public EventSummary getSummary(long eventId) {
+        SummaryVisitor visitor = new SummaryVisitor();
+        readEvent(eventId).accept(visitor);
+        return visitor.result();
     }
 
     public ElementView getElement(long eventId, long elementId) {

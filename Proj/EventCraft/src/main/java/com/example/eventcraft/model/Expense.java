@@ -1,5 +1,6 @@
 package com.example.eventcraft.model;
 
+import com.example.eventcraft.visitor.Visitor;
 import jakarta.persistence.Column;
 import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
@@ -19,6 +20,11 @@ public class Expense extends Element {
     public Expense(String name, BigDecimal amount) {
         super(name, "");
         setAmount(amount);
+    }
+
+    @Override
+    public void accept(Visitor visitor) {
+        visitor.visit(this);
     }
 
     @Override

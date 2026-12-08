@@ -9,6 +9,7 @@ import com.example.eventcraft.dto.CreateElementRequest;
 import com.example.eventcraft.dto.ElementInput;
 import com.example.eventcraft.dto.ElementView;
 import com.example.eventcraft.dto.EventListItem;
+import com.example.eventcraft.dto.EventSummary;
 import com.example.eventcraft.dto.TaskStatusInput;
 import com.example.eventcraft.service.EventService;
 import org.springframework.http.HttpStatus;
@@ -37,6 +38,11 @@ public class EventController {
     @GetMapping("/{eventId}")
     public ElementView event(@PathVariable long eventId) {
         return events.getEvent(eventId);
+    }
+
+    @GetMapping("/{eventId}/summary")
+    public EventSummary summary(@PathVariable long eventId) {
+        return events.getSummary(eventId);
     }
 
     @PostMapping

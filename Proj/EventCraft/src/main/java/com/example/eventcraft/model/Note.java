@@ -1,5 +1,6 @@
 package com.example.eventcraft.model;
 
+import com.example.eventcraft.visitor.Visitor;
 import jakarta.persistence.Column;
 import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
@@ -16,6 +17,11 @@ public class Note extends Element {
     public Note(String name, String text) {
         super(name, "");
         setText(text);
+    }
+
+    @Override
+    public void accept(Visitor visitor) {
+        visitor.visit(this);
     }
 
     @Override
