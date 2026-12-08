@@ -1,0 +1,17 @@
+.gradle/
+build/
+.idea/
+.vscode/
+.classpath
+.project
+.settings/
+*.iml
+out/
+logs/
+data/
+*.mv.db
+*.trace.db
+*.lock.db
+*.tmp
+*.log
+*~
