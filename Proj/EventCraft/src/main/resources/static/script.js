@@ -103,6 +103,29 @@ async function refresh(preferredId = state.event?.id) {
         : [element("p", "empty-hint", "Add a category to organize your activities.")]));
 }
 
+async function refreshAfterWrite(message, preferredId = state.event?.id) {
+    const retry = byId("retry-reload");
+    try {
+        await refresh(preferredId);
+        retry.hidden = true;
+        retry.onclick = null;
+        byId("event-count").hidden = false;
+        byId("new-event").disabled = false;
+        announce(message);
+    } catch (error) {
+        byId("event-view").hidden = true;
+        byId("event-list").replaceChildren();
+        byId("event-count").hidden = true;
+        byId("new-event").disabled = true;
+        byId("empty-view").hidden = false;
+        byId("empty-title").textContent = "Could not reload events";
+        byId("empty-description").textContent = "Your change was saved. Retry to load the updated data.";
+        retry.hidden = false;
+        retry.onclick = () => run(() => refreshAfterWrite(message, preferredId));
+        announce(`${message} Could not reload events: ${error.message}`, true);
+    }
+}
+
 function renderEventList(events) {
     byId("event-count").textContent = number.format(events.length);
     const buttons = events.map(event => {
@@ -315,7 +338,8 @@ form.addEventListener("submit", event => {
                     state.expanded.add(saved.id);
                 }
             }
-            await refresh(type === "EVENT" ? saved.id : state.event.id);
+            await refreshAfterWrite(`${labels[type]} ${node ? "updated" : "added"}.`,
+                type === "EVENT" ? saved.id : state.event.id);
         } finally {
             byId("save-element").disabled = false;
             byId("cancel-editor").disabled = false;
@@ -323,13 +347,8 @@ form.addEventListener("submit", event => {
                 dialog.close();
             }
         }
-        announce(`${labels[type]} ${node ? "updated" : "added"}.`);
     }, error => {
-        if (dialog.open) {
-            byId("editor-error").textContent = error.message;
-        } else {
-            announce(`Saved. Could not refresh the event: ${error.message}`, true);
-        }
+        byId("editor-error").textContent = error.message;
     });
 });
 
@@ -341,8 +360,7 @@ function deleteNode(node) {
     run(async () => {
         await request(elementPath(node), "DELETE");
         state.expanded.delete(node.id);
-        await refresh();
-        announce(`${labels[node.type]} deleted.`);
+        await refreshAfterWrite(`${labels[node.type]} deleted.`);
     });
 }
 
@@ -354,9 +372,8 @@ function toggleTask(node, checkbox) {
     run(async () => {
         checkbox.disabled = true;
         try {
-            await request(`/${state.event.id}/tasks/${node.id}`, "PATCH", { completed: checkbox.checked });
-            await refresh();
-            announce(checkbox.checked ? "Task completed." : "Task reopened.");
+            const saved = await request(`/${state.event.id}/tasks/${node.id}`, "PATCH", { completed: checkbox.checked });
+            await refreshAfterWrite(saved.completed ? "Task completed." : "Task reopened.");
         } finally {
             checkbox.disabled = false;
         }
